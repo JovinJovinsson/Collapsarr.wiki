@@ -14,7 +14,7 @@ described below.
 
 ## Docker
 
-\`\`\`yaml
+```yaml
 services:
   collapsarr:
     image: odxnsson/collapsarr:beta
@@ -28,7 +28,7 @@ services:
       - PUID=1000
       - PGID=1000
     restart: unless-stopped
-\`\`\`
+```
 
 - `odxnsson/collapsarr:beta` — rolling tag, always the most recent `uat` push.
 - `odxnsson/collapsarr:beta-<short-sha>` — immutable tag for one specific
@@ -36,9 +36,9 @@ services:
   to a build you've verified rather than floating with every `uat` push, or
   to roll back to a known-good beta after a bad one.
 
-\`\`\`bash
+```bash
 docker compose pull && docker compose up -d
-\`\`\`
+```
 
 ## Bare-metal / pipx
 
@@ -53,11 +53,11 @@ them. Instead, grab the wheel directly from a beta build's
 2. Download the `.whl` attached to that release.
 3. Install it:
 
-   \`\`\`bash
+   ```bash
    pipx install ./collapsarr-*.whl
    # or, upgrading an existing install:
    pipx install --force ./collapsarr-*.whl
-   \`\`\`
+   ```
 
 The version number will look like `0.1.0+beta.e831dbe` — the `+beta.<sha>`
 suffix is a local version segment so it's never confused with a real PyPI
