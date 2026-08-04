@@ -54,13 +54,23 @@ pip install collapsarr
 ```
 
 **Beta build** (testing an upcoming change ahead of a tagged release): see
-[Beta builds](Beta-Builds) for how to find and download the right `.whl`
-from the latest `beta-<sha>` GitHub Pre-release, then install it into this
-same venv:
+[Beta builds](Beta-Builds) for how to find the right `.whl` on the latest
+`beta-<sha>` GitHub Pre-release. A seedbox shell has no browser, so download
+it with `curl` instead of clicking it — set the asset URL in a variable
+first and echo it back before you use it, so a typo or an empty copy/paste
+fails loudly instead of silently downloading nothing (or the wrong thing):
 
 ```bash
+URL="<paste the .whl asset URL from the Pre-release page>"
+echo "$URL"    # sanity-check it's non-empty and actually ends in .whl
+curl -sLO "$URL"
 pip install ./collapsarr-*.whl
 ```
+
+If `$URL` echoes empty, you copied the wrong link — go back to the
+[Releases page](https://github.com/JovinJovinsson/Collapsarr/releases),
+open the `beta-<sha>` Pre-release, and right-click the `.whl` asset itself
+(not the release page link) to copy its direct download URL.
 
 **Upgrading later** (same venv, active): `pip install --upgrade collapsarr`
 for stable, or re-download and re-run `pip install ./collapsarr-*.whl` for a
